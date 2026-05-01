@@ -1,10 +1,16 @@
 import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-  useFonts,
-} from "@expo-google-fonts/inter";
+  DancingScript_700Bold,
+  useFonts as useDancingScript,
+} from "@expo-google-fonts/dancing-script";
+import {
+  CormorantGaramond_500Medium,
+  useFonts as useCormorant,
+} from "@expo-google-fonts/cormorant-garamond";
+import {
+  DMSans_400Regular,
+  DMSans_500Medium,
+  useFonts as useDMSans,
+} from "@expo-google-fonts/dm-sans";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -15,26 +21,33 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 const queryClient = new QueryClient();
 
 function RootLayoutNav() {
   return (
-    <Stack screenOptions={{ headerBackTitle: "Back" }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      <Stack.Screen name="+not-found" />
     </Stack>
   );
 }
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
+  const [dancingLoaded, dancingError] = useDancingScript({
+    DancingScript_700Bold,
   });
+  const [cormorantLoaded, cormorantError] = useCormorant({
+    CormorantGaramond_500Medium,
+  });
+  const [dmSansLoaded, dmSansError] = useDMSans({
+    DMSans_400Regular,
+    DMSans_500Medium,
+  });
+
+  const fontsLoaded = dancingLoaded && cormorantLoaded && dmSansLoaded;
+  const fontError = dancingError || cormorantError || dmSansError;
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
@@ -48,7 +61,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ErrorBoundary>
         <QueryClientProvider client={queryClient}>
-          <GestureHandlerRootView>
+          <GestureHandlerRootView style={{ flex: 1 }}>
             <KeyboardProvider>
               <RootLayoutNav />
             </KeyboardProvider>

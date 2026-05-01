@@ -1,0 +1,1050 @@
+REPLIT AGENT INSTRUCTIONS — READ EVERYTHING BEFORE WRITING A SINGLE LINE
+
+You are building the UI shell for "Our Little Nest" — a React Native 
+couples app built with Expo SDK 51 and TypeScript.
+
+CRITICAL RULES — NEVER BREAK THESE:
+1. Build UI ONLY. Zero Supabase calls. Zero API calls. Zero business logic.
+2. All data is hardcoded placeholder data. No useState for data fetching.
+3. No external state management. Use useState only for local UI state 
+   (e.g. which emoji is selected, which tab is active).
+4. Every colour must be from the exact palette below. Never use any other colour.
+5. Never use any font except the four specified below.
+6. Every spacing value must use the spacing scale below.
+7. Do not install any package not listed in the approved packages list.
+8. When done with each screen, stop and wait for confirmation before 
+   building the next one.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DESIGN SYSTEM — USE THESE VALUES ONLY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COLOURS:
+  primary:        #C97B7B   (warm rose — buttons, active states, borders)
+  primaryLight:   #F5D5D5   (light rose — chip backgrounds, subtle fills)
+  primaryPale:    #FDF2F2   (very pale rose — screen backgrounds, cards)
+  primaryDeep:    #A85F5F   (dark rose — heading text, pressed states)
+  secondary:      #7DA874   (sage green — done states, partner 2 colour)
+  secondaryLight: #D4E8D0   (light sage — backgrounds)
+  accent:         #D4A853   (warm gold — ringing task, streak badge)
+  accentLight:    #FDF3DC   (pale gold — streak badge background)
+  lavender:       #B8AED4   (skipped task border)
+  lavenderLight:  #EAE6F5   (skipped task background)
+  textPrimary:    #3D2B26   (main body text)
+  textSecondary:  #7C5A4E   (secondary text, labels)
+  textTertiary:   #B08070   (hints, captions, placeholders)
+  surface:        #FFFFFF   (cards, sheets, modals)
+  background:     #FDF9F4   (all screen backgrounds — warm cream)
+  divider:        #F0E8E0   (lines, borders, separators)
+
+FONTS — install @expo-google-fonts packages for these:
+  display:    DancingScript_700Bold      size 32  (app name, celebration titles)
+  heading:    CormorantGaramond_500Medium size varies (section titles, modal titles)
+  body:       DMSans_400Regular          size 14  (all regular text)
+  bodyMedium: DMSans_500Medium           size 14  (labels, button text, task names)
+
+SPACING SCALE — use these exact values, nothing else:
+  xs: 4    sm: 8    md: 12    lg: 16    xl: 24    xxl: 32
+
+BORDER RADIUS:
+  sm: 8    md: 12    lg: 16    xl: 24    pill: 100
+
+SHADOWS — use this exact shadow on all cards:
+  shadowColor: #3D2B26
+  shadowOffset: { width: 0, height: 2 }
+  shadowOpacity: 0.08
+  shadowRadius: 12
+  elevation: 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+APPROVED PACKAGES — ONLY THESE, NO OTHERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+expo-linear-gradient
+@expo-google-fonts/dancing-script
+@expo-google-fonts/cormorant-garamond
+@expo-google-fonts/dm-sans
+expo-font
+react-native-safe-area-context
+react-native-gesture-handler
+react-native-reanimated
+@shopify/flash-list
+expo-blur
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HARDCODED DATA TO USE EVERYWHERE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Partner 1: name "Arjun", colour "#D4A853" (gold)
+Partner 2: name "Priya", colour "#C97B7B" (rose)
+Today's date: "Friday, Apr 25"
+Streak: 14 days
+Tasks today: 5 total, 3 done
+Invite code: "ARJ-XK92"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 1 — WELCOME SCREEN
+File: app/(auth)/welcome.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full screen. Background: #FDF9F4. SafeAreaView wrapping everything.
+Stack header: hidden (headerShown: false).
+All content vertically and horizontally centred using flex: 1, 
+justifyContent: "center", alignItems: "center".
+Horizontal padding: 32dp on both sides.
+
+ELEMENTS TOP TO BOTTOM with exact spacing:
+
+[1] Illustration circle
+    Width: 100, Height: 100
+    BorderRadius: 50
+    Background: #F5D5D5
+    Centre content: house emoji "🏡" at fontSize 44
+    MarginBottom: 24
+
+[2] App name
+    Text: "Our Little Nest"
+    Font: DancingScript_700Bold
+    FontSize: 36
+    Colour: #C97B7B
+    TextAlign: center
+    MarginBottom: 8
+
+[3] Tagline line 1
+    Text: "Your cozy corner,"
+    Font: CormorantGaramond_500Medium
+    FontSize: 18
+    FontStyle: italic
+    Colour: #7C5A4E
+    TextAlign: center
+    MarginBottom: 2
+
+[4] Tagline line 2
+    Text: "just the two of you 🌿"
+    Font: CormorantGaramond_500Medium
+    FontSize: 18
+    FontStyle: italic
+    Colour: #7C5A4E
+    TextAlign: center
+    MarginBottom: 40
+
+[5] Primary button "Create our nest"
+    Width: 100% (fill container)
+    Height: 52
+    Background: #C97B7B
+    BorderRadius: 100 (pill shape)
+    Text: "Create our nest"
+    Font: DMSans_500Medium
+    FontSize: 15
+    Colour: #FFFFFF
+    TextAlign: center
+    Shadow: use standard card shadow above
+    MarginBottom: 14
+    Pressed state: background #A85F5F, scale 0.98
+
+[6] Secondary link text
+    Text: "Already have an invite link? Join here"
+    Font: DMSans_400Regular
+    FontSize: 13
+    Colour: #C97B7B
+    TextAlign: center
+    TextDecorationLine: underline
+
+STOP HERE. Do not build the next screen until I confirm this looks correct.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 2 — SETUP PROFILE SCREEN
+File: app/(auth)/setup-profile.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background: #FDF9F4. SafeAreaView.
+Stack header: show with title "Set up your nest" in DMSans_500Medium 
+fontSize 16, colour #3D2B26. Subtitle below title: "Step 1 of 2" 
+in DMSans_400Regular fontSize 12, colour #B08070.
+
+CONTENT — ScrollView with horizontal padding 24:
+
+[1] Top gap: 24dp
+
+[2] Name field block
+    Background: #FFFFFF
+    BorderRadius: 12
+    Border: 1.5dp solid #F0E8E0
+    Padding: 16
+    Shadow: standard card shadow
+    MarginBottom: 16
+
+    Inside:
+    - Label "Your name"
+      Font: DMSans_500Medium, fontSize 11
+      Colour: #B08070
+      TextTransform: uppercase
+      LetterSpacing: 0.8
+      MarginBottom: 8
+
+    - TextInput
+      Font: DMSans_400Regular, fontSize 16
+      Colour: #3D2B26
+      Placeholder: "e.g. Arjun"
+      PlaceholderTextColor: #B08070
+      BorderBottomWidth: 1.5
+      BorderBottomColor: #F0E8E0
+      PaddingBottom: 8
+      Focused state: BorderBottomColor changes to #C97B7B
+
+[3] Colour picker block
+    Background: #FFFFFF
+    BorderRadius: 12
+    Border: 1.5dp solid #F0E8E0
+    Padding: 16
+    Shadow: standard card shadow
+    MarginBottom: 32
+
+    Inside:
+    - Label "Your colour"
+      Same style as "Your name" label above
+      MarginBottom: 14
+
+    - Row of 5 colour dots, gap 12, flexDirection row
+      Each dot: width 36, height 36, borderRadius 18
+      Colours in order:
+        Dot 1: #C97B7B (rose)
+        Dot 2: #D4A853 (gold)  ← default selected
+        Dot 3: #7DA874 (sage)
+        Dot 4: #7B96C9 (blue)
+        Dot 5: #B09EDC (lavender)
+
+      Selected dot state:
+        OuterRing: borderWidth 2.5, borderColor matching dot colour
+        OuterRing: padding 3, borderRadius 21 (slightly larger)
+        Scale: 1.1 using transform
+
+      Unselected dot: no border, normal scale
+
+[4] Continue button
+    Same style as primary button on welcome screen
+    Text: "Continue"
+    Opacity: 0.45 when name field is empty (disabled visual)
+    Opacity: 1.0 when name has 2+ characters (enabled visual)
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 3 — INVITE PARTNER SCREEN
+File: app/(auth)/invite-partner.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background: #FDF9F4. SafeAreaView.
+Header: "Invite your partner" | subtitle "Step 2 of 2"
+
+CONTENT — padding horizontal 24:
+
+[1] Top gap 24
+
+[2] Instruction text
+    "Send this link to Priya"
+    Font: CormorantGaramond_500Medium, fontSize 22
+    Colour: #3D2B26
+    TextAlign: center
+    MarginBottom: 20
+
+[3] Link display card
+    Background: #FDF2F2
+    BorderRadius: 16
+    Border: 1.5dp solid #F5D5D5
+    Padding: 18
+    MarginBottom: 20
+    flexDirection: row, alignItems: center, justifyContent: space-between
+
+    Left side:
+      Text: "ourlittlenest.app/join/ARJ-XK92"
+      Font: DMSans_400Regular, fontSize 13
+      Colour: #C97B7B
+
+    Right side:
+      Copy icon button (use 📋 emoji or a simple copy SVG)
+      Width: 36, Height: 36
+      Background: #F5D5D5
+      BorderRadius: 8
+      Pressed: background #C97B7B, icon colour white
+
+[4] WhatsApp button
+    Height: 52
+    Background: #25D366 (WhatsApp green — exception to palette for brand recognition)
+    BorderRadius: 100
+    flexDirection: row, alignItems: center, justifyContent: center, gap: 8
+    Text: "Send on WhatsApp"
+    Font: DMSans_500Medium, fontSize 15, colour: white
+    Add WhatsApp logo emoji 💬 left of text
+    MarginBottom: 12
+
+[5] Share button
+    Height: 52
+    Background: transparent
+    Border: 1.5dp solid #C97B7B
+    BorderRadius: 100
+    Text: "Share link"
+    Font: DMSans_500Medium, fontSize 15, colour: #C97B7B
+    MarginBottom: 28
+
+[6] Divider row
+    flexDirection: row, alignItems: center, gap: 12
+    Left line: flex 1, height 1, background #F0E8E0
+    Text: "or"
+    Font: DMSans_400Regular, fontSize 12, colour: #B08070
+    Right line: same as left
+    MarginBottom: 20
+
+[7] Skip link
+    Text: "Skip for now, use solo"
+    Font: DMSans_400Regular, fontSize 13
+    Colour: #B08070
+    TextAlign: center
+    TextDecorationLine: underline
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 4 — PARTNER JOINED SCREEN
+File: app/(auth)/partner-joined.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full screen. Background: #FFFFFF. All content centred.
+Header: hidden.
+
+ELEMENTS TOP TO BOTTOM:
+
+[1] Celebration emoji
+    Text: "🎉"
+    FontSize: 64
+    TextAlign: center
+    MarginBottom: 16
+
+[2] Title
+    Text: "Priya joined!"
+    Font: DancingScript_700Bold
+    FontSize: 32
+    Colour: #C97B7B
+    TextAlign: center
+    MarginBottom: 20
+
+[3] Avatar pair row
+    flexDirection: row
+    alignItems: center
+    justifyContent: center
+    gap: 16
+    MarginBottom: 20
+
+    Avatar 1 (Arjun):
+      Width: 56, Height: 56, BorderRadius: 28
+      Background: #D4A853 (gold)
+      Text: "A"
+      Font: DMSans_500Medium, FontSize: 22, Colour: white
+
+    Heart:
+      Text: "♥"
+      Font: CormorantGaramond_500Medium
+      FontSize: 28
+      Colour: #C97B7B
+
+    Avatar 2 (Priya):
+      Width: 56, Height: 56, BorderRadius: 28
+      Background: #C97B7B (rose)
+      Text: "P"
+      Font: DMSans_500Medium, FontSize: 22, Colour: white
+
+[4] Body text
+    Text: "Your nest is ready. Add your first task together 🌸"
+    Font: CormorantGaramond_500Medium
+    FontSize: 18
+    FontStyle: italic
+    Colour: #7C5A4E
+    TextAlign: center
+    PaddingHorizontal: 32
+    MarginBottom: 40
+
+[5] Primary button
+    Text: "Add our first task"
+    Same style as welcome screen primary button
+    Background: #7DA874 (sage — celebration colour, different from normal)
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 5 — HOME SCREEN (TODAY TAB)
+File: app/(app)/index.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background: #FDF9F4. SafeAreaView.
+
+─── STICKY HEADER (not scrolling) ───
+Background: #FFFFFF
+PaddingHorizontal: 16, PaddingVertical: 10
+BorderBottomWidth: 0.5, BorderBottomColor: #F0E8E0
+flexDirection: row, alignItems: center, justifyContent: space-between
+
+Left side (flexDirection row, gap 10, alignItems center):
+  Avatar pair (stacked, second overlaps first by 8dp):
+    Avatar 1 (Arjun): 32x32, borderRadius 16, background #D4A853, text "A"
+      Font: DMSans_500Medium, fontSize 12, colour white
+      Border: 2dp white
+    Avatar 2 (Priya): 32x32, borderRadius 16, background #C97B7B, text "P"
+      Font: DMSans_500Medium, fontSize 12, colour white
+      Border: 2dp white
+      MarginLeft: -10 (overlap)
+
+  Text column:
+    Line 1: "Arjun & Priya"
+      Font: DancingScript_700Bold, fontSize 18, colour #C97B7B
+    Line 2: "Our Little Nest ✦"
+      Font: DMSans_400Regular, fontSize 11, colour #B08070
+
+Right side (text align right):
+  Line 1: "Friday"
+    Font: DMSans_500Medium, fontSize 13, colour #3D2B26
+  Line 2: "Apr 25"
+    Font: DMSans_400Regular, fontSize 11, colour #B08070
+
+─── SCROLLABLE BODY ───
+ScrollView. PaddingHorizontal: 16. PaddingTop: 16. PaddingBottom: 100.
+
+[A] PROGRESS BANNER
+    BorderRadius: 16
+    Padding: 16
+    MarginBottom: 14
+    Background: use LinearGradient
+      Colors: ["#C97B7B", "#D4899A", "#E0A890"]
+      Start: {x:0, y:0}, End: {x:1, y:1}
+    Overflow: hidden
+    Position: relative
+
+    Decorative element (absolute positioned):
+      Right: 16, top: "50%", translateY: "-50%"
+      Text: "🌿", fontSize: 52, opacity: 0.15
+
+    Content:
+    - Greeting: "Good evening! ✦"
+      Font: DMSans_500Medium, fontSize 18, colour: white
+      MarginBottom: 2
+    - Subtext: "Today's cozy plan for both of you"
+      Font: DMSans_400Regular, fontSize 12, colour white, opacity 0.85
+      MarginBottom: 12
+    - Progress bar background:
+        Height: 5, BorderRadius: 100
+        Background: rgba(255,255,255,0.25)
+        MarginBottom: 4
+    - Progress bar fill:
+        Height: 5, BorderRadius: 100
+        Background: white
+        Width: 60% (3 of 5 done)
+    - Progress label: "3 of 5 tasks complete"
+        Font: DMSans_400Regular, fontSize 11
+        Colour: white, opacity 0.85
+        MarginTop: 4
+
+[B] STREAK BADGE
+    flexDirection: row, alignItems: center
+    Background: #FDF3DC
+    BorderRadius: 10
+    Padding: 10 14
+    MarginBottom: 16
+    gap: 8
+
+    - Flame: Text "🔥" fontSize 18
+    - Text "14-day streak"
+      Font: DMSans_500Medium, fontSize 13, colour #7C5A4E
+    - Spacer (flex: 1)
+    - Text "keep it going"
+      Font: DMSans_400Regular, fontSize 12, colour #B08070
+
+[C] SECTION LABEL
+    Text: "Today's tasks"
+    Font: DMSans_500Medium, fontSize 11
+    Colour: #B08070
+    TextTransform: uppercase
+    LetterSpacing: 0.8
+    MarginBottom: 10
+
+[D] TASK CARDS — show exactly 4 hardcoded cards:
+
+CARD STYLE (shared by all cards):
+    Background: #FFFFFF
+    BorderRadius: 12
+    BorderLeftWidth: 3
+    Padding: 12
+    MarginBottom: 8
+    flexDirection: row
+    alignItems: center
+    gap: 10
+    Shadow: standard card shadow
+
+    Left: Check circle (24x24, borderRadius 12)
+    Middle: flex 1
+    Right: optional snap badge or skip button
+
+CARD 1 — DONE (chai):
+    BorderLeftColor: #C97B7B (Priya's rose — she completed it)
+    Check circle: background #7DA874, white checkmark "✓" inside
+
+    Middle:
+      Task name: "Make chai"
+        Font: DMSans_500Medium, fontSize 14
+        Colour: #B08070 (faded — done)
+        TextDecorationLine: line-through
+      Meta row (flexDirection row, gap 10, marginTop 3):
+        "⏰ 5:00 PM" — DMSans_400Regular, fontSize 11, colour #B08070
+        Coloured dot 6x6 borderRadius 3 background #C97B7B
+        "Priya · snap sent" — same style
+
+    Right: Camera badge
+      Width: 28, Height: 28, borderRadius 7
+      Background: #FDF2F2, border 1dp #F5D5D5
+      Text: "📷" fontSize 12
+
+CARD 2 — RINGING/ACTIVE (dishes):
+    BorderLeftColor: #D4A853 (gold — ringing state)
+    Box shadow glow: shadowColor #D4A853, shadowOpacity 0.35,
+                     shadowRadius 8, elevation 6
+
+    Top-right absolute badge:
+      Position: absolute, top: -7, right: 8
+      Background: #D4A853, borderRadius: 100
+      PaddingHorizontal: 8, PaddingVertical: 2
+      Text: "Now!" — DMSans_500Medium, fontSize 9, colour white
+
+    Check circle: empty, border #D0B8B0
+
+    Middle:
+      Task name: "Wash dishes"
+        Font: DMSans_500Medium, fontSize 14, colour #3D2B26
+      Meta row:
+        "⏰ 7:30 PM"
+        Gold dot 6x6 background #D4A853
+        "Arjun"
+
+CARD 3 — PENDING (plants):
+    BorderLeftColor: #D4A853 (gold — both assigned)
+    Check circle: empty, border #D0B8B0
+
+    Middle:
+      Task name: "Water the plants"
+        Font: DMSans_500Medium, fontSize 14, colour #3D2B26
+      Meta row:
+        "⏰ 8:00 PM"
+        Gold dot
+        "Both of you"
+
+    Right: "Couldn't do it" text
+      Font: DMSans_400Regular, fontSize 11
+      Colour: #B08070
+      Padding: 4 8, border 1dp #F0E8E0, borderRadius 6
+
+CARD 4 — SKIPPED (trash):
+    BorderLeftColor: #B8AED4 (lavender — skipped)
+    Background: #FDFBFF (very faint lavender tint)
+    Opacity: 0.7
+    Check circle: empty, border #D0D0D0
+
+    Middle:
+      Task name: "Take out trash"
+        Font: DMSans_500Medium, fontSize 14
+        Colour: #B08070, textDecorationLine: line-through
+      Meta row: "⏰ 9:00 PM · Arjun"
+      Skip note row (marginTop 5):
+        Background: #EAE6F5, borderRadius: 6, padding: 4 8
+        Text: "💌 Had late calls today"
+          Font: DMSans_400Regular, fontSize 11
+          FontStyle: italic, colour: #B8AED4
+
+─── FLOATING ACTION BUTTON ───
+Position: absolute, bottom: 80, right: 16
+Width: 52, Height: 52, BorderRadius: 26
+Background: #C97B7B
+Shadow: shadowColor #C97B7B, shadowOpacity 0.4,
+        shadowRadius 12, shadowOffset (0,4), elevation 8
+Content: "+" text, fontSize 28, colour white, lineHeight 52, textAlign center
+Pressed: scale 0.94, background #A85F5F
+
+─── BOTTOM TAB BAR ───
+Height: 60
+Background: #FFFFFF
+BorderTopWidth: 0.5, BorderTopColor: #F0E8E0
+flexDirection: row
+
+4 tabs evenly spaced:
+
+Tab 1 — Today (ACTIVE):
+  Icon: 🏡 fontSize 20
+  Label: "Today"
+  Font: DMSans_500Medium, fontSize 10, colour #C97B7B
+
+Tab 2 — Add:
+  Icon: ➕ fontSize 20
+  Label: "Add"
+  Font: DMSans_400Regular, fontSize 10, colour #B08070
+
+Tab 3 — Memories:
+  Icon: 🌸 fontSize 20
+  Label: "Memories"
+  Font: DMSans_400Regular, fontSize 10, colour #B08070
+
+Tab 4 — Us:
+  Icon: ✨ fontSize 20
+  Label: "Us"
+  Font: DMSans_400Regular, fontSize 10, colour #B08070
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 6 — ADD TASK MODAL
+File: app/modals/add-task.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Modal sheet. Slides up from bottom.
+Background: #FFFFFF. BorderRadius top: 24 24 0 0.
+PaddingHorizontal: 20. PaddingBottom: 40.
+
+[1] Drag handle
+    Width: 40, Height: 4, BorderRadius: 2
+    Background: #E0D5D0
+    AlignSelf: center
+    MarginTop: 12, MarginBottom: 16
+
+[2] Header row
+    flexDirection: row, alignItems: center, justifyContent: space-between
+    MarginBottom: 20
+
+    Left: "New task"
+      Font: CormorantGaramond_500Medium, fontSize 20, colour #3D2B26
+
+    Right: "Cancel" text
+      Font: DMSans_400Regular, fontSize 14, colour #C97B7B
+
+[3] Emoji picker section
+    Section label "Pick an icon" — standard label style
+    MarginBottom: 8
+
+    ScrollView horizontal, showsHorizontalScrollIndicator false
+    Row of 10 emoji buttons, gap: 6
+
+    Each emoji button:
+      Width: 40, Height: 40, BorderRadius: 10
+      Default: background #FDF9F4, border 1dp #F0E8E0
+      Selected: background #F5D5D5, border 1.5dp #C97B7B
+      Emoji fontSize: 18
+
+    Emojis in order: 🍽️ 🧹 🛁 🧺 🛒 💊 🌱 📚 🐾 💌
+    Default selected: 🍽️ (first)
+
+[4] Name field
+    Section label "Task name"
+    TextInput:
+      Background: #FDF9F4
+      Border: 1.5dp solid #F0E8E0
+      BorderRadius: 10
+      Padding: 12 14
+      Font: DMSans_400Regular, fontSize 15, colour #3D2B26
+      Placeholder: "Wash the dishes..."
+      PlaceholderTextColor: #B08070
+      Focused: border colour #C97B7B
+
+[5] Two-column row — gap: 12, flexDirection: row
+    MarginTop: 14
+
+    Left column (flex 1):
+      Label "Time ⏰"
+      Pressable field:
+        Same style as name field
+        Text: "7:30 PM"
+        Colour: #3D2B26
+        If not set: "Set a time" in #B08070
+
+    Right column (flex 1):
+      Label "Assigned to"
+      Pressable field:
+        Same style
+        Text: "Arjun ▾"
+
+[6] Repeat section
+    Label "Repeat"
+    MarginTop: 14, MarginBottom: 20
+    Row of 4 chips, gap: 8, flexWrap: wrap
+
+    Each chip:
+      PaddingHorizontal: 14, PaddingVertical: 8
+      BorderRadius: 100
+      Default: background #FDF9F4, border 1dp #F0E8E0
+        Text: DMSans_400Regular, fontSize 12, colour #7C5A4E
+      Selected: background #F5D5D5, border 1.5dp #C97B7B
+        Text: DMSans_500Medium, fontSize 12, colour #A85F5F
+
+    Chips: "Once" (selected) | "Daily" | "Weekly" | "Custom"
+
+[7] Add button
+    Full width, height 52, borderRadius 100
+    Background: #C97B7B
+    Text: "Add task 🌸"
+    Font: DMSans_500Medium, fontSize 15, colour white
+    Opacity 0.4 when name empty (disabled)
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 7 — ALARM MODAL
+File: app/modals/alarm.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full screen modal.
+Background: rgba(61,43,38,0.6) — dark translucent overlay.
+justifyContent: center, alignItems: center.
+
+Centre card:
+  Background: #FFFFFF
+  BorderRadius: 24
+  Padding: 28
+  Width: 300
+  AlignItems: center
+  Shadow: shadowColor #3D2B26, shadowOpacity 0.3,
+          shadowRadius 32, shadowOffset (0,8)
+
+[1] Bell circle
+    Width: 64, Height: 64, BorderRadius: 32
+    Background: #FDF3DC
+    AlignItems: center, JustifyContent: center
+    MarginBottom: 12
+
+    Inside: "🔔" fontSize 28
+    Apply rotation animation: rotate between -10deg and +10deg
+    Duration: 400ms, loop, useNativeDriver true
+
+[2] Title "Task time!"
+    Font: DancingScript_700Bold, fontSize 24
+    Colour: #A85F5F
+    MarginBottom: 4
+
+[3] Task name
+    Text: "🍽️ Wash dishes"
+    Font: CormorantGaramond_500Medium, fontSize 20
+    Colour: #3D2B26
+    TextAlign: center
+    MarginBottom: 4
+
+[4] Who line
+    Text: "For Arjun · 7:30 PM 💕"
+    Font: DMSans_400Regular, fontSize 12
+    Colour: #B08070
+    MarginBottom: 24
+
+[5] Buttons row
+    flexDirection: row, gap: 10, width: 100%
+
+    Snooze button (flex 1):
+      Height: 46, BorderRadius: 12
+      Background: #FDF9F4
+      Border: 1dp #F0E8E0
+      Text: "😴 5 min"
+      Font: DMSans_500Medium, fontSize 13, colour #7C5A4E
+
+    Done button (flex 1):
+      Height: 46, BorderRadius: 12
+      Background: #7DA874
+      Text: "✓ Done!"
+      Font: DMSans_500Medium, fontSize 13, colour white
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 8 — SKIP NOTE SHEET
+File: app/modals/skip-note.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Bottom sheet. Slides up.
+Background: #FFFFFF
+BorderRadius top: 20 20 0 0
+Padding: 20
+
+[1] Drag handle — same as add task modal
+[2] Rain emoji: "🌧️" fontSize 32, textAlign center, marginBottom 8
+
+[3] Title "Couldn't do it?"
+    Font: CormorantGaramond_500Medium, fontSize 20
+    Colour: #3D2B26, textAlign center, marginBottom 4
+
+[4] Subtitle "Leave Priya a gentle note — no pressure 🌿"
+    Font: DMSans_400Regular, fontSize 13
+    Colour: #B08070, textAlign center, marginBottom 16
+
+[5] Text area
+    Background: #FDF9F4
+    Border: 1.5dp solid #F0E8E0
+    BorderRadius: 12
+    Padding: 14
+    Height: 100
+    Font: DMSans_400Regular, fontSize 14, colour #3D2B26
+    Placeholder: "e.g. Had a late call, will do it first thing tomorrow..."
+    PlaceholderTextColor: #B08070
+    TextAlignVertical: top (Android)
+    Multiline: true
+    Focused border: #C97B7B
+
+[6] Character counter
+    Text: "0 / 200"
+    Font: DMSans_400Regular, fontSize 11
+    Colour: #B08070
+    TextAlign: right, marginTop: 4, marginBottom: 16
+
+[7] Buttons row — gap: 10, flexDirection: row
+
+    "Skip silently" (flex 1):
+      Height: 46, borderRadius: 100
+      Background: transparent
+      Border: 1.5dp solid #F0E8E0
+      Text: "Skip silently"
+      Font: DMSans_400Regular, fontSize 13, colour #B08070
+
+    "Send note 💌" (flex 1):
+      Height: 46, borderRadius: 100
+      Background: #B8AED4
+      Text: "Send note 💌"
+      Font: DMSans_500Medium, fontSize 13, colour white
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 9 — MEMORIES SCREEN (PAID VIEW)
+File: app/(app)/memories.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background: #FDF9F4. SafeAreaView.
+
+Header:
+  "Memories" — CormorantGaramond_500Medium, fontSize 22, colour #3D2B26
+  Right: "23 saved ✦" — DMSans_500Medium, fontSize 12, colour #C97B7B
+
+Body: FlatList, numColumns 2, columnWrapperStyle gap 10
+PaddingHorizontal: 14, PaddingTop: 14
+
+FIRST ITEM — Add memory card:
+  Flex: 1, aspectRatio: 1
+  Background: transparent
+  Border: 1.5dp dashed #C97B7B
+  BorderRadius: 12
+  AlignItems: center, justifyContent: center, gap: 8
+
+  "+" text: fontSize 28, colour #C97B7B
+  "New memory" text: DMSans_400Regular, fontSize 12, colour #C97B7B
+
+MEMORY CARDS (3 hardcoded examples):
+
+Each card: flex 1, borderRadius 12, overflow hidden
+Background: #FFFFFF, shadow: standard card shadow
+
+Card 1:
+  Top photo area: height 90, background #F5D5D5
+    Text centred: "☕" fontSize 32
+  Bottom info (padding 8 10):
+    Title: "His first chai"
+      DMSans_500Medium, fontSize 12, colour #3D2B26
+    Date: "Apr 25"
+      DMSans_400Regular, fontSize 10, colour #B08070
+    Note: "Too sweet but he finished it"
+      DMSans_400Regular, fontSize 10, colour #B08070
+      FontStyle: italic, numberOfLines: 1
+
+Card 2:
+  Top: height 90, background #D4E8D0, centred "🌿" fontSize 32
+  Title: "First picnic"
+  Date: "Apr 18"
+  Note: "It rained and we ran"
+
+Card 3:
+  Top: height 90, background #FDE8D0, centred "🍝" fontSize 32
+  Title: "Pasta night"
+  Date: "Apr 10"
+  Note: "Terrible. Made again."
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 10 — PAYWALL SCREEN
+File: app/modals/paywall.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full screen modal. ScrollView.
+Background: LinearGradient
+  Colors: ["#FDF2F2", "#FDF9F4"]
+  Start: {x:0.5, y:0}, End: {x:0.5, y:1}
+
+Content padding horizontal 24, padding top 40.
+
+[1] "🌿" fontSize 48, textAlign center, marginBottom 12
+
+[2] Title "Keep every moment, forever"
+    Font: CormorantGaramond_500Medium, fontSize 26
+    Colour: #3D2B26, textAlign center, marginBottom 8
+
+[3] Subtitle text
+    "Your snaps are fading. Upgrade to keep them all — and create memories that last."
+    Font: DMSans_400Regular, fontSize 14
+    Colour: #7C5A4E, textAlign center, lineHeight 22, marginBottom 28
+
+[4] Feature list — 6 items, gap 12, marginBottom 28
+    Each row: flexDirection row, alignItems center, gap 10
+
+    Tick circle: width 22, height 22, borderRadius 11
+      Background: #D4E8D0
+      "✓" text: DMSans_500Medium, fontSize 11, colour #7DA874
+
+    Feature text: DMSans_400Regular, fontSize 14, colour #3D2B26
+
+    Features:
+      "Snaps saved forever — no expiry"
+      "Full Memory Wall with notes"
+      "Direct memory creation"
+      "Complete task history"
+      "Full weekly nest report"
+      "Festival task templates 🎉"
+
+[5] Toggle row — Monthly | Annual
+    Background: #F5D5D5, borderRadius: 100, padding: 3
+    flexDirection: row
+
+    Each option: flex 1, height 36, borderRadius 100
+    Active: background #C97B7B, text white
+    Inactive: background transparent, text #7C5A4E
+
+    Text: DMSans_500Medium, fontSize 13, textAlign center
+
+[6] Price card
+    Background: #C97B7B, borderRadius: 16, padding: 20
+    AlignItems: center, marginTop: 12
+
+    Price: "₹99"
+      Font: CormorantGaramond_500Medium, fontSize 40, colour white
+    Period: "/ month"
+      DMSans_400Regular, fontSize 14, colour white, opacity 0.85
+    Both line: "for both of you"
+      DMSans_400Regular, fontSize 12, colour white, opacity 0.75
+      MarginTop: 4
+    Bottom: "One person pays, both enjoy ♥"
+      DMSans_500Medium, fontSize 11, colour white, opacity 0.85
+      MarginTop: 10, paddingTop 10
+      BorderTopWidth: 0.5, borderTopColor: rgba(255,255,255,0.3)
+
+[7] Subscribe button
+    Full width, height 52, borderRadius 100
+    Background: #A85F5F
+    Text: "Start Nest Forever"
+    Font: DMSans_500Medium, fontSize 15, colour white
+    MarginTop: 16
+
+[8] "Maybe later" link
+    DMSans_400Regular, fontSize 13, colour #B08070
+    TextAlign: center, marginTop: 14
+    TextDecorationLine: underline
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCREEN 11 — US TAB (WEEK REPORT)
+File: app/(app)/us.tsx
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Background: #FDF9F4. SafeAreaView. ScrollView.
+Header: "This week" left | "Apr 19–25" right
+PaddingHorizontal: 16, PaddingTop: 16.
+
+[1] Report card
+    BorderRadius: 16, Padding: 18, MarginBottom: 16
+    Background: LinearGradient
+      Colors: ["#9A85C4", "#B09EDC"]
+      Start: {x:0, y:0}, End: {x:1, y:1}
+
+    Title: "Arjun & Priya's week"
+      Font: CormorantGaramond_500Medium, fontSize 16, colour white
+    Period: "Apr 19 – Apr 25, 2025"
+      DMSans_400Regular, fontSize 11, colour white, opacity 0.75
+      MarginBottom: 16
+
+    Stats row: flexDirection row, gap 8, marginTop 4
+    3 stat boxes (flex 1 each):
+      Background: rgba(255,255,255,0.15)
+      BorderRadius: 10, padding: 10
+      AlignItems: center
+
+      Number: DMSans_500Medium, fontSize 24, colour white
+      Label: DMSans_400Regular, fontSize 10, colour white, opacity 0.75
+
+      Box 1: "31" / "tasks done"
+      Box 2: "7" / "snaps sent"
+      Box 3: "26🔥" / "day streak"
+
+[2] Section label "Contributors" — standard label style, marginBottom 10
+
+[3] Contributor rows (2 rows, marginBottom 8 each)
+    Background: #FFFFFF, borderRadius 12, padding 12 14
+    flexDirection: row, alignItems: center, gap 10
+    Shadow: standard
+
+    Avatar: 36x36, borderRadius 18
+    Name + tasks: flex 1
+      Name: DMSans_500Medium, fontSize 13, colour #3D2B26
+      Tasks: DMSans_400Regular, fontSize 11, colour #B08070, marginTop 2
+    Progress bar: height 3, borderRadius 100, background #F0E8E0
+      Fill: height 3, borderRadius 100
+
+    Row 1 (Arjun): avatar background #D4A853, "A"
+      Name "Arjun — 16 tasks"
+      Tasks: "dishes, trash, groceries..."
+      Bar fill: width 55%, background #D4A853
+
+    Row 2 (Priya): avatar background #C97B7B, "P"
+      Name "Priya — 15 tasks"
+      Tasks: "plants, laundry, cooking..."
+      Bar fill: width 50%, background #C97B7B
+
+[4] Share card
+    Background: #FDF2F2
+    BorderRadius: 12, Padding: 14
+    Border: 1dp solid #F5D5D5, marginTop: 8
+
+    Title: "You're a great team this week 💕"
+      DMSans_500Medium, fontSize 14, colour #A85F5F
+    Subtitle: "Share your nest report"
+      DMSans_400Regular, fontSize 12, colour #B08070, marginTop 4 marginBottom 12
+
+    Buttons row: flexDirection row, gap 8
+
+    Instagram button (flex 1):
+      Height 40, borderRadius 100, background #C97B7B
+      Text: "Instagram" DMSans_500Medium fontSize 12 white
+
+    WhatsApp button (flex 1):
+      Height 40, borderRadius 100, background #25D366
+      Text: "WhatsApp" DMSans_500Medium fontSize 12 white
+
+STOP HERE. Wait for confirmation.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AFTER ALL SCREENS ARE APPROVED —
+FINAL INSTRUCTION TO REPLIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Now that all screens are built and approved:
+
+1. Ensure every screen is connected via Expo Router navigation
+   with placeholder onPress handlers (just console.log for now).
+
+2. Create a single components/index.ts that exports all 
+   reusable components.
+
+3. Create lib/theme.ts with all colour, font, spacing, 
+   radius, and shadow values exactly as specified above.
+
+4. Do NOT add Supabase, RevenueCat, or any backend service.
+
+5. Do NOT add any authentication flow that calls external APIs.
+
+6. Run the app and verify all screens are reachable via 
+   navigation. Report any errors.
+
+7. Generate a QR code so I can scan it in Expo Go and 
+   verify on my phone.
