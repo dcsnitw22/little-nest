@@ -6,6 +6,7 @@ export default function ModalsLayout() {
       <Stack.Screen name="add-task" />
       <Stack.Screen name="alarm" />
       <Stack.Screen name="skip-note" />
+      <Stack.Screen name="paywall" options={{ presentation: "card" }} />
     </Stack>
   );
 }
