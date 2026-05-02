@@ -4,6 +4,7 @@ export default function ModalsLayout() {
   return (
     <Stack screenOptions={{ headerShown: false, presentation: "transparentModal" }}>
       <Stack.Screen name="add-task" />
+      <Stack.Screen name="alarm" />
     </Stack>
   );
 }
