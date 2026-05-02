@@ -6,7 +6,7 @@ import {
   Text,
   View,
 } from "react-native";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { colors, fonts, radius, shadow, spacing } from "@/lib/theme";
 
 function HeaderTitle() {
@@ -37,6 +37,7 @@ function HeaderTitle() {
 
 export default function InvitePartnerScreen() {
   const [copied, setCopied] = useState(false);
+  const router = useRouter();
 
   const handleCopy = () => {
     setCopied(true);
@@ -88,7 +89,7 @@ export default function InvitePartnerScreen() {
             styles.whatsappButton,
             pressed && { opacity: 0.85 },
           ]}
-          onPress={() => console.log("WhatsApp pressed")}
+          onPress={() => router.push("/(auth)/partner-joined")}
         >
           <Text style={styles.whatsappIcon}>💬</Text>
           <Text style={styles.whatsappText}>Send on WhatsApp</Text>
@@ -100,7 +101,7 @@ export default function InvitePartnerScreen() {
             styles.shareButton,
             pressed && { opacity: 0.7 },
           ]}
-          onPress={() => console.log("Share pressed")}
+          onPress={() => router.push("/(auth)/partner-joined")}
         >
           <Text style={styles.shareText}>Share link</Text>
         </Pressable>
@@ -113,7 +114,7 @@ export default function InvitePartnerScreen() {
         </View>
 
         {/* Skip link */}
-        <Pressable onPress={() => console.log("Skip pressed")}>
+        <Pressable onPress={() => router.push("/(auth)/partner-joined")}>
           <Text style={styles.skipText}>Skip for now, use solo</Text>
         </Pressable>
       </View>
