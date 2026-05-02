@@ -6,10 +6,11 @@ import {
   Text,
   View,
 } from "react-native";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { colors, fonts, radius, shadow, spacing } from "@/lib/theme";
 
 export default function PartnerJoinedScreen() {
+  const router = useRouter();
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -45,7 +46,7 @@ export default function PartnerJoinedScreen() {
             styles.button,
             pressed && styles.buttonPressed,
           ]}
-          onPress={() => console.log("Add first task pressed")}
+          onPress={() => router.replace("/(app)")}
         >
           <Text style={styles.buttonText}>Add our first task</Text>
         </Pressable>
