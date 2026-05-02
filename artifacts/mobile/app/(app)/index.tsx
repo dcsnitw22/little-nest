@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
 import { colors, fonts, radius, spacing } from "@/lib/theme";
 
 // ─── Hardcoded data ───────────────────────────────────────────────
@@ -241,6 +242,7 @@ function SkippedCard() {
 // ─── Main screen ──────────────────────────────────────────────────
 
 export default function HomeScreen() {
+  const router = useRouter();
   return (
     <SafeAreaView style={styles.safeArea}>
       <StickyHeader />
@@ -264,7 +266,7 @@ export default function HomeScreen() {
       {/* FAB */}
       <Pressable
         style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
-        onPress={() => console.log("FAB pressed")}
+        onPress={() => router.push("/modals/add-task")}
       >
         <Text style={styles.fabIcon}>+</Text>
       </Pressable>
