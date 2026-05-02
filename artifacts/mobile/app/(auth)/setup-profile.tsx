@@ -8,7 +8,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { colors, fonts, radius, shadow, spacing } from "@/lib/theme";
 
 const PALETTE = [
@@ -49,6 +49,7 @@ export default function SetupProfileScreen() {
   const [name, setName] = useState("");
   const [selectedColor, setSelectedColor] = useState("gold");
   const [nameFocused, setNameFocused] = useState(false);
+  const router = useRouter();
 
   const isEnabled = name.trim().length >= 2;
 
@@ -128,7 +129,7 @@ export default function SetupProfileScreen() {
         <Pressable
           style={[styles.button, !isEnabled && styles.buttonDisabled]}
           disabled={!isEnabled}
-          onPress={() => console.log("Continue pressed")}
+          onPress={() => router.push("/(auth)/invite-partner")}
         >
           <Text style={styles.buttonText}>Continue</Text>
         </Pressable>
