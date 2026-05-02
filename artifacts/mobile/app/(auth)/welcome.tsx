@@ -6,10 +6,12 @@ import {
   Text,
   View,
 } from "react-native";
+import { useRouter } from "expo-router";
 import { colors, fonts, radius, shadow, spacing } from "@/lib/theme";
 
 export default function WelcomeScreen() {
   const [createPressed, setCreatePressed] = useState(false);
+  const router = useRouter();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -30,7 +32,7 @@ export default function WelcomeScreen() {
           ]}
           onPressIn={() => setCreatePressed(true)}
           onPressOut={() => setCreatePressed(false)}
-          onPress={() => console.log("Create our nest pressed")}
+          onPress={() => router.push("/(auth)/setup-profile")}
         >
           <Text style={styles.primaryButtonText}>Create our nest</Text>
         </Pressable>
